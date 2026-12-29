@@ -1,0 +1,3 @@
+# Local only: rebuild.sh holds your git identity defaults.
+rebuild.sh
+hard-rebuild.sh
