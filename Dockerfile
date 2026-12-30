@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   ca-certificates curl gnupg git ripgrep less openssh-client jq procps sudo bash \
     && rm -rf /var/lib/apt/lists/*
 
-# Use HTTPS + gh auth for GitHub inside the container; ~/.gitconfig (shared with the Mac) keeps SSH.
+# Use HTTPS + gh auth for GitHub inside the container; ~/.gitconfig keeps SSH.
 # The symlink matches the gh path ~/.gitconfig's credential helper calls.
 # Identity comes from build args so it stays out of the repo.
 ARG GIT_NAME GIT_EMAIL GIT_SIGNINGKEY
@@ -46,7 +46,7 @@ RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
 RUN useradd -m -s /bin/bash dev \
  && echo 'dev ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/dev
 
-# Home is mounted from the Mac; fix ownership if needed, then hand off.
+# Home is mounted from the here; fix ownership if needed, then hand off.
 RUN printf '%s\n' '#!/bin/bash' \
       'sudo chown dev:dev /home/dev 2>/dev/null || true' \
       'exec "$@"' > /usr/local/bin/entrypoint.sh \
