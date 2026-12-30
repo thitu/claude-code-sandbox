@@ -52,9 +52,13 @@ RUN printf '%s\n' '#!/bin/bash' \
       'exec "$@"' > /usr/local/bin/entrypoint.sh \
  && chmod +x /usr/local/bin/entrypoint.sh
 
+ARG TZ=America/New_York
+ENV TZ=${TZ}
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl unzip less \
- && rm -rf /var/lib/apt/lists/*
+ && apt-get install -y --no-install-recommends ca-certificates curl unzip less tzdata \
+ && rm -rf /var/lib/apt/lists/* \
+ && ln -sf "/usr/share/zoneinfo/${TZ}" /etc/localtime \
+ && echo "${TZ}" > /etc/timezone
 
 # kubectl
 ARG KUBECTL_VERSION=1.38.0
