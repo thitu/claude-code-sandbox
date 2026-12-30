@@ -81,6 +81,18 @@ RUN set -eux; \
     install -m 0755 "$tmp/gh_${GH_VERSION}_linux_${arch}/bin/gh" /usr/local/bin/gh; \
     rm -rf "$tmp"
 
+# OSV-Scanner (checksum-verified)
+ARG OSV_SCANNER_VERSION=2.8.1
+RUN set -eux; \
+    bin="osv-scanner_linux_$(dpkg --print-architecture)"; \
+    base="https://github.com/google/osv-scanner/releases/download/v${OSV_SCANNER_VERSION}"; \
+    tmp="$(mktemp -d)"; \
+    curl -fsSL -o "$tmp/$bin" "$base/$bin"; \
+    curl -fsSL -o "$tmp/sums" "$base/osv-scanner_SHA256SUMS"; \
+    (cd "$tmp" && grep " $bin\$" sums | sha256sum -c -); \
+    install -m 0755 "$tmp/$bin" /usr/local/bin/osv-scanner; \
+    rm -rf "$tmp"
+
 # Puppet Master (agent control plane)
 ARG PM_VERSION=0.11.4
 # Same check install.sh does (SHA-256 from the release manifest), without running a remote script.
@@ -94,7 +106,7 @@ RUN set -eux; \
     rm /tmp/pm
 
 # AWS CLI v2
-ARG AWS_VERSION=2.44.9
+ARG AWS_VERSION=2.44.10
 # Signature checked against the AWS CLI Team key committed in this repo
 # (fingerprint FB5D B77F D5C1 18B8 0511 ADA8 A631 0ACC 4672 475C; expires 2027-07-01, refresh from the AWS install docs).
 COPY aws-cli.asc /tmp/aws-cli.asc
