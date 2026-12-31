@@ -110,7 +110,7 @@ RUN set -eux; \
     rm /tmp/pm
 
 # AWS CLI v2
-ARG AWS_VERSION=2.44.10
+ARG AWS_VERSION=2.44.11
 # Signature checked against the AWS CLI Team key committed in this repo
 # (fingerprint FB5D B77F D5C1 18B8 0511 ADA8 A631 0ACC 4672 475C; expires 2027-07-01, refresh from the AWS install docs).
 COPY aws-cli.asc /tmp/aws-cli.asc
